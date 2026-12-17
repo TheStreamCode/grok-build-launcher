@@ -137,7 +137,7 @@ The command creates `vscode-grok-build-launcher-<version>.vsix` and excludes tes
 - Read [`SUPPORT.md`](SUPPORT.md) for diagnostic details and private contact options
 - Support ongoing maintenance through [GitHub Sponsors](https://github.com/sponsors/TheStreamCode)
 
-Need one interface for several coding agents? [Super CLI](https://marketplace.visualstudio.com/items?itemName=mikesoft.vscode-super-cli) provides a unified launcher for Claude Code, Codex, Copilot, Cursor, Grok, Kilo, Antigravity, OpenCode, and other supported tools.
+Need one interface for several coding agents? [Super CLI](https://github.com/TheStreamCode/super-cli) provides a unified launcher for Claude Code, Codex, Copilot, Cursor, Grok, Kilo, Antigravity, OpenCode, and other supported tools.
 
 ## Contributing
 

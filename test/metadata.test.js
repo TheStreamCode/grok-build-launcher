@@ -146,18 +146,18 @@ test('legal and support documents are present and do not overclaim affiliation',
   const trademarks = readText('TRADEMARKS.md');
   const support = readText('SUPPORT.md');
   const security = readText('SECURITY.md');
-  const securityReview = readText('docs/security-review-2026-08-08.md');
   const license = readText('LICENSE');
   const contributing = readText('CONTRIBUTING.md');
 
   assert.match(trademarks, /This project is not affiliated with, endorsed by, sponsored by, or approved by xAI/i);
   assert.match(trademarks, /All product names, logos, brands, and trademarks are property of their respective owners/i);
   assert.match(support, /GitHub Issues/);
-  assert.match(support, /info@mikesoft\.it/);
+  assert.match(support, /michael@mikesoft\.it/);
   assert.match(security, /Please do not report security vulnerabilities through public GitHub issues/i);
-  assert.match(security, /docs\/security-review-2026-08-08\.md/);
-  assert.match(securityReview, /no unresolved critical, high, or medium severity\s+findings/i);
-  assert.match(securityReview, /SEC-008/);
+  assert.match(security, /GitHub private vulnerability reporting/);
+  assert.match(security, /michael@mikesoft\.it/);
+  assert.doesNotMatch(security, /security-review-2026/);
+  assert.equal(fs.existsSync(path.join(rootDir, 'docs', 'security-review-2026-08-08.md')), false);
   assert.match(license, /MIT License/);
   assert.match(contributing, /Do not add official xAI or Grok logos/i);
 });
@@ -238,7 +238,7 @@ test('GitHub contribution templates collect actionable and safe reports', () => 
   const issueConfig = readText('.github/ISSUE_TEMPLATE/config.yml');
   const pullRequestTemplate = readText('.github/PULL_REQUEST_TEMPLATE.md');
 
-  assert.match(codeowners, /@TheStreamCode/);
+  assert.equal(codeowners.trim(), '* @TheStreamCode');
   assert.match(bugReport, /Reproduction steps/);
   assert.match(bugReport, /contains no secrets, tokens, or private repository content/);
   assert.match(featureRequest, /keeps the project independent and unofficial/);
@@ -251,12 +251,15 @@ test('changelog documents the initial release scope', () => {
   const changelog = readText('CHANGELOG.md');
 
   assert.match(changelog, /^# Changelog$/m);
-  assert.match(changelog, /## 0\.1\.0/);
+  assert.match(changelog, /Keep a Changelog/);
+  assert.match(changelog, /## \[0\.1\.0\] - 2026-05-16/);
   assert.match(changelog, /Added Grok Build launcher command/);
-  assert.match(changelog, /## 0\.1\.9/);
+  assert.match(changelog, /## \[0\.1\.9\] - 2026-08-01/);
   assert.match(changelog, /original SVG command icon/);
   assert.match(changelog, /official xAI installation documentation/);
-  assert.match(changelog, /Added legal, support, security, and trademark documentation/);
+  assert.match(changelog, /Added legal, support, security and trademark documentation/);
+  assert.doesNotMatch(changelog, /^### Documentation$/m);
+  assert.doesNotMatch(changelog, /security review/i);
 });
 
 test('the released version is consistent across manifest, lockfile, docs, and citation', () => {
@@ -266,7 +269,7 @@ test('the released version is consistent across manifest, lockfile, docs, and ci
   assert.match(version, /^\d+\.\d+\.\d+$/);
   assert.equal(lockfile.version, version);
   assert.equal(lockfile.packages[''].version, version);
-  assert.ok(readLines('CHANGELOG.md').some((line) => line === `## ${version}` || line.startsWith(`## ${version} `)));
+  assert.ok(readLines('CHANGELOG.md').some((line) => line === `## [${version}]` || line.startsWith(`## [${version}] `)));
   assert.doesNotMatch(readText('README.md'), /Current documented release/);
   assert.match(readText('README.md'), /releases\/latest/);
   assert.ok(readLines('CITATION.cff').includes(`version: "${version}"`));

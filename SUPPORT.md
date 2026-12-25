@@ -11,6 +11,6 @@ Please include:
 - Whether `grok` works in a regular VS Code integrated terminal
 - Relevant terminal output, without secrets or authentication tokens
 
-For non-public support questions, contact the maintainer at `info@mikesoft.it` or through [mikesoft.it](https://mikesoft.it).
+For non-public support questions, contact the maintainer at `michael@mikesoft.it` or through [mikesoft.it](https://mikesoft.it).
 
 This project is maintained independently and cannot provide official xAI or Grok account support.
